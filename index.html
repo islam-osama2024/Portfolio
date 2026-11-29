@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Islam Osama — Front-End Developer</title>
 <meta name="description" content="From restaurant ordering websites to React storefronts, I turn ideas into fast, bilingual, mobile-friendly websites.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#0a0a0c" id="theme-color">
+<script>
+(function () {
+  var t = "dark";
+  try { var s = localStorage.getItem("portfolio-theme"); if (s === "light" || s === "dark") t = s; } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +23,16 @@
 <nav id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top">Islam<b>.</b>Osama</a>
-    <ul id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#archive">Archive</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button id="menu-toggle" aria-label="Menu" type="button">☰</button>
+    <div class="nav-end">
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="menu-toggle" aria-label="Menu" type="button">☰</button>
+    </div>
   </div>
 </nav>
 
