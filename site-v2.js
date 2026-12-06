@@ -34,3 +34,32 @@ if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.1});
   t.forEach(function(el){io.observe(el)});
 }
+
+/* project cards: enable the hover/press transitions once the reveal has finished */
+document.querySelectorAll('.card').forEach(function(el){
+  var ok=function(){el.classList.add('settled')};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ok();return}
+  el.addEventListener('transitionend',function f(e){if(e.propertyName==='transform'&&el.classList.contains('on')){el.removeEventListener('transitionend',f);ok()}});
+});
+
+/* nav: one underline that slides to the hovered link, and rests on the section in view */
+(function(){
+  var ul=document.getElementById('nav-links');if(!ul)return;
+  var links=[].slice.call(ul.querySelectorAll('a')),ind=document.createElement('span');
+  ind.className='nav-ind';ind.setAttribute('aria-hidden','true');ul.appendChild(ind);
+  var active=null,wide=matchMedia('(min-width:721px)');
+  function to(a){
+    if(!a||!wide.matches){ind.classList.remove('on');return}
+    ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';ind.classList.add('on');
+  }
+  links.forEach(function(a){a.addEventListener('mouseenter',function(){to(a)});a.addEventListener('focus',function(){to(a)});a.addEventListener('mouseleave',function(){to(active)});a.addEventListener('blur',function(){to(active)})});
+  if('IntersectionObserver' in window){
+    var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      active=links.filter(function(a){return a.getAttribute('href')==='#'+e.target.id})[0]||null;to(active);
+      links.forEach(function(a){a===active?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+    }})},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+  addEventListener('resize',function(){to(active)});
+})();
