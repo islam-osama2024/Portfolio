@@ -28,19 +28,20 @@ function setTheme(t,save){
 if(themeBtn)themeBtn.addEventListener('click',function(){setTheme(currentTheme()==='dark'?'light':'dark',true)});
 paintTheme();
 
+/* reveal while scrolling: light fade+rise, with a small stagger inside each group */
 if('IntersectionObserver' in window){
-  var t=document.querySelectorAll('.feature,.card,.arch,.about-text,.about-side,.big-links a,.sec-head');
-  t.forEach(function(el){el.classList.add('rv')});
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.1});
-  t.forEach(function(el){io.observe(el)});
+  var RV='.sec-head,.sub,.about-text,.about-side,.fact,.feature,.card,.arch,.big-links a';
+  var els=[].slice.call(document.querySelectorAll(RV));
+  els.forEach(function(el){
+    el.classList.add('rv');
+    var sibs=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')});
+    var i=sibs.indexOf(el);
+    var step=el.classList.contains('card')||el.classList.contains('fact')?60:(el.classList.contains('arch')||el.parentNode.classList.contains('big-links'))?35:0;
+    if(step&&i>0)el.style.animationDelay=Math.min(i,3)*step+'ms';
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el)});
 }
-
-/* project cards: enable the hover/press transitions once the reveal has finished */
-document.querySelectorAll('.card').forEach(function(el){
-  var ok=function(){el.classList.add('settled')};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ok();return}
-  el.addEventListener('transitionend',function f(e){if(e.propertyName==='transform'&&el.classList.contains('on')){el.removeEventListener('transitionend',f);ok()}});
-});
 
 /* nav: one underline that slides to the hovered link, and rests on the section in view */
 (function(){
