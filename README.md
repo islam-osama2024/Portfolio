@@ -28,7 +28,7 @@ Live site: https://islam-osama2024.github.io/Portfolio/
 
 - WhatsApp: https://wa.me/201021771120
 - Email: osamaeslam483@gmail.com
-- LinkedIn: https://www.linkedin.com/in/islam-osama-9a1a6a384
+- LinkedIn: https://www.linkedin.com/in/eslam-o-0119242a6
 - GitHub: https://github.com/islam-osama2024
 - Telegram: https://t.me/islam_osama24
 - Instagram: https://www.instagram.com/islam.osama.24
