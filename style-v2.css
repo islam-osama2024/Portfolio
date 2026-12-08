@@ -18,7 +18,7 @@
   --grain:.03; color-scheme:light;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 h1,h2,h3,.brand,.num,.big-links a{font-family:'Space Grotesk','Inter',sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
