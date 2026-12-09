@@ -11,7 +11,7 @@ Live site: https://islam-osama2024.github.io/Portfolio/
 3. Mizan — [Live](https://islam-osama2024.github.io/mizan/) | [Code](https://github.com/islam-osama2024/mizan)
 4. Zivo — [Live](https://zivo-six.vercel.app/) | [Code](https://github.com/islam-osama2024/Zivo)
 5. Restaurant — [Live](https://islam-osama2024.github.io/RESTAURANT/) | [Code](https://github.com/islam-osama2024/RESTAURANT)
-6. FIFA Game — [Live](https://islam-osama2024.github.io/FIFA.com/) | [Code](https://github.com/islam-osama2024/FIFA.com)
+6. FIFA Game — [Live](https://islam-osama2024.github.io/fifa-landing-page/) | [Code](https://github.com/islam-osama2024/fifa-landing-page)
 7. XO Game — [Live](https://islam-osama2024.github.io/X-O-Game--Islam-Osama/) | [Code](https://github.com/islam-osama2024/X-O-Game--Islam-Osama)
 8. Social Links — [Live](https://islam-osama2024.github.io/Social-Media/) | [Code](https://github.com/islam-osama2024/Social-Media)
 9. Dawrak — [Live](https://islam-osama2024.github.io/dawrak-demo/) | [Code](https://github.com/islam-osama2024/dawrak-demo)
