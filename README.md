@@ -17,7 +17,7 @@ Live site: https://islam-osama2024.github.io/Portfolio/
 9. Dawrak — [Live](https://islam-osama2024.github.io/dawrak-demo/) | [Code](https://github.com/islam-osama2024/dawrak-demo)
 10. Nouvill — [Live](https://islam-osama2024.github.io/project2/) | [Code](https://github.com/islam-osama2024/project2)
 11. Login Form — [Live](https://islam-osama2024.github.io/Login-form/) | [Code](https://github.com/islam-osama2024/Login-form)
-12. Image Slider — [Live](https://islam-osama2024.github.io/javascript-slide1-2024/) | [Code](https://github.com/islam-osama2024/javascript-slide1-2024)
+12. Image Slider — [Live](https://islam-osama2024.github.io/javascript-slider/) | [Code](https://github.com/islam-osama2024/javascript-slider)
 
 ## Tech
 
