@@ -1,0 +1,21 @@
+name: Set link-preview cover
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the cover and commit it
+        run: |
+          base64 -d cover.b64 > og-cover.jpg
+          rm cover.b64
+          git config user.name "islam-osama2024"
+          git config user.email "osamaeslam483@gmail.com"
+          git add -A
+          git commit -m "Regenerate the link-preview cover with the Eslam spelling"
+          git push
