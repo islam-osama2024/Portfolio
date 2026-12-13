@@ -1,4 +1,4 @@
-# Islam Osama — Portfolio
+# Eslam Osama — Portfolio
 
 Personal portfolio of a front-end developer: projects with live demos, skills and contact. Built with HTML, CSS and JavaScript, deployed on GitHub Pages.
 
