@@ -30,8 +30,8 @@
     shareBtn.addEventListener('click', function () {
       var url = location.href.split('#')[0];
       var payload = {
-        title: 'Islam Osama — Front-End Developer',
-        text: 'Islam Osama builds fast, bilingual websites and storefronts.',
+        title: 'Eslam Osama — Front-End Developer',
+        text: 'Eslam Osama builds fast, bilingual websites and storefronts.',
         url: url
       };
       if (navigator.share) {
