@@ -38,7 +38,13 @@
 <body>
 <nav id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top">Islam<b>.</b>Osama</a>
+    <div class="nav-left">
+      <a class="brand" href="#top">Islam<b>.</b>Osama</a>
+      <div class="nav-tools">
+        <a class="tool-btn tool-primary" href="#request" id="request-btn">اطلب مشروع</a>
+        <button class="tool-btn tool-icon" id="share-btn" type="button" aria-label="Share this page" title="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      </div>
+    </div>
     <div class="nav-end">
       <ul id="nav-links">
         <li><a href="#about">About</a></li>
@@ -253,8 +259,55 @@
   </div>
 </section>
 
+<section id="request">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>اطلب مشروع</h2></div>
+    <p class="sub"><span class="ar" dir="rtl">عايز موقع أو متجر أو منيو أونلاين؟ اكتب بياناتك تحت، والفورم هيفتح واتساب برسالة جاهزة.</span><span class="en" dir="ltr">Tell me about your project and the form opens WhatsApp with your details ready to send.</span></p>
+
+    <form class="req-form" id="request-form" novalidate>
+      <div class="req-grid">
+        <label class="req-field">
+          <span>Name <b>الاسم</b></span>
+          <input id="req-name" name="name" type="text" autocomplete="name" dir="auto" required placeholder="اسمك الكامل">
+        </label>
+        <label class="req-field">
+          <span>Phone <b>التليفون</b></span>
+          <input id="req-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx">
+        </label>
+        <label class="req-field">
+          <span>Email <b>الإيميل</b> <i>optional</i></span>
+          <input id="req-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+        </label>
+        <label class="req-field">
+          <span>Project <b>نوع المشروع</b> <i>optional</i></span>
+          <input id="req-project" name="project" type="text" dir="auto" placeholder="موقع، متجر، منيو، داشبورد…">
+        </label>
+        <label class="req-field req-full">
+          <span>Details <b>التفاصيل</b></span>
+          <textarea id="req-details" name="details" rows="4" dir="auto" required placeholder="إيه اللي محتاجه؟ الصفحات، عربي/إنجليزي، معاك ديزاين ولا لأ، وميعاد تقريبي."></textarea>
+        </label>
+      </div>
+      <div class="req-actions">
+        <button class="btn btn-primary" type="submit">إرسال على واتساب</button>
+        <p class="req-hint">بيفتح واتساب على <b dir="ltr">+20 102 177 1120</b> برسالة فيها بياناتك، وإنت اللي بتدوس إرسال هناك.</p>
+      </div>
+      <p class="req-error" id="req-error" role="alert" hidden></p>
+      <noscript><p class="req-hint">الفورم محتاج جافاسكريبت. لو مش شغال، كلمني على واتساب من قسم التواصل تحت.</p></noscript>
+    </form>
+
+    <div class="req-done" id="req-done" hidden>
+      <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5.2 5.2L20 6.5"/></svg></div>
+      <h3>الطلب جاهز</h3>
+      <p>واتساب اتفتح في تاب جديد برسالتك جاهزة. دوس إرسال هناك وخلاص.</p>
+      <p><a class="wa" id="req-wa-link" href="https://wa.me/201021771120" target="_blank" rel="noopener">لو واتساب مفتحش، اضغط هنا</a></p>
+      <button class="again" type="button" id="req-again">ابعت طلب تاني</button>
+    </div>
+  </div>
+</section>
+
 <footer>© 2026 Islam Osama · Built with HTML, CSS &amp; JavaScript · Deployed on GitHub Pages</footer>
 
 <script src="site-v2.js" defer></script>
+<script src="site-extras.js" defer></script>
 </body>
 </html>
