@@ -554,3 +554,36 @@ nav ul{position:relative}
   #theme-toggle{grid-column:3;grid-row:1;justify-self:center}
   #menu-toggle{grid-column:4;grid-row:1;justify-self:end}
 }
+
+
+/* certifications block (added Dec 15, 2026) */
+.cert-block{margin-top:46px}
+.cert-card{display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:18px;padding:22px 26px;text-decoration:none;color:var(--text);transition:transform .28s cubic-bezier(.22,.8,.24,1),border-color .28s ease,box-shadow .28s ease}
+.cert-seal{flex:none;width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-soft-line);color:var(--accent)}
+.cert-seal svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cert-body{min-width:0}
+.cert-kicker{font-family:'Space Grotesk';font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.cert-card h3{font-size:19px;letter-spacing:-.2px;margin-bottom:5px}
+.cert-card h3 small{font-family:'Inter';font-weight:400;font-size:12.5px;letter-spacing:0;color:var(--muted);margin-left:6px}
+.cert-meta{color:var(--muted);font-size:13.5px}
+.cert-ar{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.5}
+.cert-meta .nw{white-space:nowrap}
+.cert-go{flex:none;margin-left:auto;font-weight:600;font-size:14px;color:var(--text);border-bottom:1px solid var(--accent);padding-bottom:2px;white-space:nowrap;transition:color .25s}
+.cert-go i{font-style:normal;color:var(--accent);margin-left:2px;display:inline-block;transition:transform .25s}
+@media (hover:hover){
+  .cert-card:hover{transform:translateY(-3px);border-color:var(--accent-line);box-shadow:0 18px 40px -22px rgba(0,0,0,.55),0 0 0 1px var(--accent-soft-line)}
+  :root[data-theme="light"] .cert-card:hover{box-shadow:0 18px 38px -24px rgba(60,40,10,.28),0 0 0 1px var(--accent-soft-line)}
+  .cert-card:hover .cert-go{color:var(--accent)}
+  .cert-card:hover .cert-go i{transform:translateX(4px)}
+}
+@media (max-width:720px){
+  .cert-block{margin-top:34px}
+  .cert-card{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-areas:"seal kicker" "body body" "go go";gap:12px 14px;padding:18px 18px 20px;align-items:center}
+  .cert-seal{grid-area:seal;width:46px;height:46px}
+  .cert-seal svg{width:22px;height:22px}
+  .cert-kicker{grid-area:kicker;margin-bottom:0}
+  .cert-body{grid-area:body}
+  .cert-card h3{font-size:17.5px;margin-bottom:4px}
+  .cert-card h3 small{display:block;margin:3px 0 0}
+  .cert-go{grid-area:go;margin-left:0;justify-self:start;font-size:13.5px}
+}
