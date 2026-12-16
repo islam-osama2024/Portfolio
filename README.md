@@ -32,7 +32,7 @@ Live site: https://islam-osama2024.github.io/Portfolio/
 - GitHub: https://github.com/islam-osama2024
 - Telegram: https://t.me/islam_osama24
 - Instagram: https://www.instagram.com/islam.osama.24
-- Facebook: https://web.facebook.com/eslam.osama.3532/
+- Facebook: https://www.facebook.com/p/Eslam-Osama-Frontend-Developer-61597321924261/
 
 ## License
 
