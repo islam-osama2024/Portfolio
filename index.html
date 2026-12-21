@@ -36,7 +36,8 @@
 <link rel="stylesheet" href="style-v2.css">
 </head>
 <body>
-<nav id="nav">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Primary">
   <div class="wrap nav-in">
     <div class="nav-left">
       <a class="brand" href="#top">Eslam<b>.</b>Osama</a>
@@ -52,13 +53,14 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-      <button id="menu-toggle" aria-label="Menu" type="button">☰</button>
+      <button id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" type="button">☰</button>
     </div>
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <header class="hero" id="top">
-  <div class="hero-bg-name">ESLAM</div>
+  <div class="hero-bg-name" aria-hidden="true">ESLAM</div>
   <div class="wrap hero-grid">
     <div class="hero-text">
       <span class="kicker">Front-End Developer · Egypt</span>
@@ -278,6 +280,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>© 2026 Eslam Osama · Built with HTML, CSS &amp; JavaScript · Deployed on GitHub Pages</footer>
 
