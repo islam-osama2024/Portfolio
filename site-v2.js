@@ -1,7 +1,12 @@
 var nav=document.getElementById('nav'),toggle=document.getElementById('menu-toggle'),navLinks=document.getElementById('nav-links');
 addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>10)},{passive:true});
-toggle.addEventListener('click',function(){navLinks.classList.toggle('open')});
-navLinks.addEventListener('click',function(e){if(e.target.tagName==='A')navLinks.classList.remove('open')});
+function setMenu(open){navLinks.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open?'true':'false')}
+toggle.addEventListener('click',function(){setMenu(!navLinks.classList.contains('open'))});
+navLinks.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&navLinks.classList.contains('open')){setMenu(false);toggle.focus()}});
+var wideMq=matchMedia('(min-width:721px)');
+function onWide(e){if(e.matches)setMenu(false)}
+if(wideMq.addEventListener)wideMq.addEventListener('change',onWide);else if(wideMq.addListener)wideMq.addListener(onWide);
 
 /* theme toggle: dark is the default, the choice is remembered on the device */
 var themeBtn=document.getElementById('theme-toggle'),
