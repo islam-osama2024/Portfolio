@@ -69,3 +69,14 @@ if('IntersectionObserver' in window){
   }
   addEventListener('resize',function(){to(active)});
 })();
+
+/* motion audit: pause infinite animations offscreen; reveal instantly if reduced */
+(function(){
+var mq=matchMedia('(prefers-reduced-motion: reduce)');
+function settle(){if(mq.matches){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('on');el.style.animationDelay=''});}}
+settle();if(mq.addEventListener)mq.addEventListener('change',settle);
+if('IntersectionObserver' in window){
+var io2=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('motion-paused',!en.isIntersecting)})});
+document.querySelectorAll('.hero,.marquee,.hero-photo').forEach(function(el){io2.observe(el)});
+}
+})();
