@@ -346,3 +346,15 @@ nav ul{position:relative}
 .skip-link{position:fixed;top:12px;left:12px;z-index:70;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--btn-ink);font-weight:600;font-size:14px;text-decoration:none;transform:translateY(-200%);transition:transform .2s}
 .skip-link:focus-visible{transform:none;outline:2px solid var(--text);outline-offset:2px}
 #menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* feat/motion: audit fixes + parallax/magnetic/Lenis hooks (identity unchanged) */
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+nav ul a::after{width:100%;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1)}
+.big-links a{transition:color .3s}
+.card:focus-within,.cert-card:focus-within{transform:translateY(-3px)}
+.motion-paused,.motion-paused *,.motion-paused::before,.motion-paused::after{animation-play-state:paused!important}
+.hero-photo img{transform:translate(calc(var(--mx,0)*6px),calc(var(--my,0)*6px));will-change:transform}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media(hover:none){.card:hover,.btn:hover,.chip:hover{transform:none}.big-links a:hover{padding-left:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.xr{opacity:1!important;transform:none!important}.hero-photo img{transform:none}.marquee-track{flex-wrap:wrap;width:auto}}
