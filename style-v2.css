@@ -358,3 +358,10 @@ nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media(hover:none){.card:hover,.btn:hover,.chip:hover{transform:none}.big-links a:hover{padding-left:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.xr{opacity:1!important;transform:none!important}.hero-photo img{transform:none}.marquee-track{flex-wrap:wrap;width:auto}}
+
+/* motion fixes: clipped scaled parallax, magnetic vars keep hover lift, no duplicate marquee when reduced */
+.hero-photo .frame{overflow:hidden}
+.hero-photo img{transform:translate(calc(var(--mx,0)*6px),calc(var(--my,0)*6px)) scale(1.08)}
+.btn-primary{transform:translate(var(--mag-x,0px),var(--mag-y,0px))}
+.btn-primary:hover{transform:translate(var(--mag-x,0px),calc(var(--mag-y,0px) - 2px))}
+@media(prefers-reduced-motion:reduce){.hero-photo img{transform:scale(1.08)}.marquee-track>*:nth-child(n+21){display:none}}
