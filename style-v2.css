@@ -351,3 +351,11 @@ nav ul{position:relative}
 .marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
 @media(hover:none){.card:hover,.btn:hover,.chip:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.xr{opacity:1!important;transform:none!important}.marquee-track{flex-wrap:wrap;width:auto}}
+
+/* motion audit 2: compositor-only transitions, focus parity, offscreen pause */
+nav ul a::after{width:100%;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1)}
+.big-links a{transition:color .3s}
+.card:focus-within,.cert-card:focus-within{transform:translateY(-3px)}
+.motion-paused,.motion-paused *, .motion-paused::before,.motion-paused::after{animation-play-state:paused!important}
+@media(hover:none){.big-links a:hover{padding-left:6px}}
