@@ -10,17 +10,19 @@ if('IntersectionObserver' in window){
 }
 if(!reduced.matches){
   // 1) Lenis 1.1.18 (MIT, ~13 KB min) via jsDelivr ESM; failure leaves native scroll.
+  // Skip link stays native so focus moves to #main; offset from computed scroll-padding-top.
   import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.mjs').then(({default:Lenis})=>{
     const lenis=new Lenis({duration:1.1});
     const raf=t=>{lenis.raf(t);requestAnimationFrame(raf);};
     requestAnimationFrame(raf);
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const offset=-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0);
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(a=>a.addEventListener('click',e=>{
       const target=document.querySelector(a.getAttribute('href'));
-      if(target){e.preventDefault();lenis.scrollTo(target,{offset:-64});}
+      if(target){e.preventDefault();lenis.scrollTo(target,{offset});}
     }));
   }).catch(()=>{});
   if(fine.matches){
-    // 2) Own hero parallax: photo drifts <=6px toward pointer, lerped in rAF.
+    // 2) Own hero parallax: photo drifts <=6px toward pointer, lerped in rAF (img scale(1.08) in CSS).
     const hero=document.querySelector('.hero'), photo=document.querySelector('.hero-photo');
     if(hero&&photo){ let tx=0,ty=0,x=0,y=0,raf=0;
       const loop=()=>{ x+=(tx-x)*.08; y+=(ty-y)*.08;
@@ -31,11 +33,14 @@ if(!reduced.matches){
         if(!raf) raf=requestAnimationFrame(loop); });
       hero.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(loop);});
     }
-    // 3) Own magnetic primary buttons: <=4px pull, reset on leave.
-    document.querySelectorAll('.btn-primary').forEach(btn=>{
+    // 3) Magnetic primary buttons (form submit excluded): clamped to 4px via CSS vars,
+    // so the hover lift in CSS still applies on top.
+    const clamp=v=>Math.max(-4,Math.min(4,v));
+    document.querySelectorAll('.btn-primary:not(form .btn-primary)').forEach(btn=>{
       btn.addEventListener('pointermove',e=>{ const r=btn.getBoundingClientRect();
-        btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.18}px)`; });
-      btn.addEventListener('pointerleave',()=>{btn.style.transform='';});
+        btn.style.setProperty('--mag-x',clamp((e.clientX-r.left-r.width/2)*.12)+'px');
+        btn.style.setProperty('--mag-y',clamp((e.clientY-r.top-r.height/2)*.18)+'px'); });
+      btn.addEventListener('pointerleave',()=>{btn.style.removeProperty('--mag-x');btn.style.removeProperty('--mag-y');});
     });
   }
 }
